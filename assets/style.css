@@ -770,3 +770,9 @@ footer.xf .bas{gap:12px 20px}
 .xh-visuel img{height:auto;max-height:92vh;transform:scale(calc(1.2 - var(--p) * .2))}
 @media (max-width:1180px){.nav-bureau{display:none!important}.menu-btn{display:flex}}
 .top .logo{flex-shrink:0}
+/* photos moins grandes, zoom plus léger (demande du client) */
+.xh-visuel{max-height:68vh}
+.xh-visuel img{max-height:68vh;transform:scale(calc(1.08 - var(--p) * .08))}
+.grand-visuel{max-height:68vh}.grand-visuel img{max-height:68vh}
+@media (max-width:760px){.xh-visuel,.xh-visuel img,.grand-visuel,.grand-visuel img{max-height:52vh}}
+.xh-visuel{max-width:1180px;margin-left:auto!important;margin-right:auto!important}
