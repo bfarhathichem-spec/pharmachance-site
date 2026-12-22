@@ -65,3 +65,15 @@ function carte_produit(array $x): string {
         . ($x['image'] ? '<img src="' . h(media(miniature($x['image']))) . '" alt="' . h($x['nom']) . '" loading="lazy" decoding="async" style="object-position:' . h($x['cadrage'] ?? '50% 50%') . '">' : '<span class="carte-vide"></span>')
         . '<span class="cap"><b>' . h($x['nom']) . '</b>' . ($t ? '<span>' . h($t['nom']) . '</span>' : '') . '</span></a>';
 }
+
+/* Thèmes de vitrines : vignettes + liste complète cliquable, pour les mettre en avant */
+function bloc_themes(int $nb = 4, string $titre = 'Nos thèmes de vitrines', string $sous = 'Choisissez un thème, nous concevons et posons la vitrine.'): string {
+    $ts = array_values(array_filter(themes(), fn($t) => !empty($t['images'])));
+    if (!$ts) return '';
+    $o = '<section class="bande xv bloc-themes"><div class="head"><div><h2 class="xt">' . $titre . '</h2><p>' . h($sous) . '</p></div><a class="btn plein" href="' . url('vitrines') . '">Voir les ' . count($ts) . ' thèmes</a></div>';
+    $o .= '<div class="themes defile">';
+    foreach (array_slice($ts, 0, $nb) as $t) $o .= '<a class="theme" href="' . url('vitrines#' . $t['slug']) . '"><div class="im"><img src="' . h(media(miniature($t['images'][0]))) . '" alt="Vitrine de pharmacie : ' . h($t['nom']) . '" loading="lazy"></div><h3>' . h($t['nom']) . '</h3><p>' . count($t['images']) . ' exemple' . (count($t['images']) > 1 ? 's' : '') . '</p></a>';
+    $o .= '</div><nav class="pastilles-themes" aria-label="Tous les thèmes de vitrines"><span>Tous les thèmes :</span>';
+    foreach ($ts as $t) $o .= '<a href="' . url('vitrines#' . $t['slug']) . '">' . h($t['nom']) . '</a>';
+    return $o . '</nav></section>';
+}

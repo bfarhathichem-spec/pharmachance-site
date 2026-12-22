@@ -65,8 +65,7 @@ if ($heroImg || $phare): ?>
   </div>
 </section>
 <?php if ($themesAvecImages): ?>
-<section class="bande xv"><div class="head"><div><h2 class="xt">Une vitrine pour <b>chaque saison</b></h2><p>Choisissez un thème, nous concevons et posons la vitrine.</p></div><a class="lien" href="<?= url('vitrines') ?>">Tous les thèmes</a></div>
-<div class="themes defile"><?php foreach (array_slice($themesAvecImages, 0, 4) as $t): ?><a class="theme" href="<?= url('vitrines#' . $t['slug']) ?>"><div class="im"><img src="<?= h(media(miniature($t['images'][0]))) ?>" alt="Vitrine de pharmacie : <?= h($t['nom']) ?>" loading="lazy"></div><h3><?= h($t['nom']) ?></h3><p><?= count($t['images']) ?> exemple<?= count($t['images']) > 1 ? 's' : '' ?></p></a><?php endforeach; ?></div></section>
+<?= bloc_themes(4, 'Une vitrine pour <b>chaque saison</b>') ?>
 <?php endif; ?>
 <?= temoignages_bloc(temoignages()) ?>
 <?php $ua = array_slice(array_values(array_filter(articles(), fn($x) => !empty($x['en_avant']))), 0, 3); if ($ua): ?>

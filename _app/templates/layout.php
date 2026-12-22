@@ -39,6 +39,7 @@ $cur = fn($k) => $actif === $k ? ' aria-current="page"' : '';
         <div class="sm-pied"><a class="sm-tout" href="<?= url('services') ?>">Tous les services</a><a class="sm-tout" href="<?= url('vitrines') ?>">Thèmes des vitrines</a></div>
       </div></div>
     </div>
+    <a href="<?= url('vitrines') ?>"<?= $cur('vitrines') ?>>Vitrines</a>
     <a href="<?= url('realisations') ?>"<?= $cur('realisations') ?>>Réalisations</a>
     <?php if ($secteursMenu): ?><a href="<?= url('autres-secteurs') ?>"<?= $cur('secteurs') ?>>Autres secteurs</a><?php endif; ?>
     <a href="<?= url('produits') ?>"<?= $cur('produits') ?>>Produits</a>
